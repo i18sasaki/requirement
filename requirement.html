@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>彼女の求める人物像</title>
+  <meta name="description" content="彼女の求める人物像を整理・共有するための単一HTMLテンプレート" />
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --panel: #111318;
+      --muted: #9aa4b2;
+      --text: #e8ecf1;
+      --acc: #7cc5ff;
+      --chip: #1a2533;
+      --ok: #3ddc97;
+      --bad: #ff7b7b;
+      --warn: #ffd166;
+      --ring: 0 0 0 2px rgba(124,197,255,.35);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f7f8fb; --panel:#ffffff; --muted:#667085; --text:#0b1220; --acc:#2f7dd1; --chip:#edf2f7;
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Noto Sans JP, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 70% -10%, rgba(124,197,255,.08), transparent 60%), var(--bg);
+      color:var(--text); line-height:1.7;
+    }
+    .wrap{max-width:1000px; margin:40px auto; padding:0 20px}
+    header{
+      display:flex; gap:16px; align-items:center; justify-content:space-between; margin-bottom:24px;
+    }
+    h1{font-size:clamp(22px, 3vw, 36px); margin:0; letter-spacing:.02em}
+    .sub{color:var(--muted); font-size:14px}
+    .panel{
+      background:var(--panel); border:1px solid rgba(124,197,255,.12); border-radius:16px; padding:20px; box-shadow:0 10px 30px rgba(0,0,0,.15);
+    }
+    .grid{display:grid; gap:16px}
+    @media (min-width: 900px){ .grid{grid-template-columns: 1.2fr 1fr} }
+
+    section{display:grid; gap:10px}
+    section h2{font-size:18px; margin:0}
+    .muted{color:var(--muted); font-size:13px}
+
+    .chips{display:flex; flex-wrap:wrap; gap:8px}
+    .chip{
+      background:var(--chip); border:1px solid rgba(124,197,255,.18); color:var(--text);
+      padding:6px 10px; border-radius:999px; font-size:13px
+    }
+
+    .list{display:grid; gap:8px}
+    .item{display:flex; align-items:flex-start; gap:10px; padding:10px; border:1px dashed rgba(124,197,255,.18); border-radius:12px}
+    .item .tag{font-weight:600; font-size:12px; padding:3px 8px; border-radius:999px}
+    .req{background:rgba(61,220,151,.12); color:var(--ok); border:1px solid rgba(61,220,151,.35)}
+    .nice{background:rgba(124,197,255,.12); color:var(--acc); border:1px solid rgba(124,197,255,.35)}
+    .ng{background:rgba(255,123,123,.12); color:var(--bad); border:1px solid rgba(255,123,123,.35)}
+
+    .card{border:1px solid rgba(124,197,255,.12); border-radius:16px; padding:16px; background:linear-gradient(0deg, rgba(124,197,255,.06), transparent 60%)}
+    .row{display:grid; gap:10px}
+    @media (min-width:680px){ .row{grid-template-columns:1fr 1fr} }
+
+    .kv{display:grid; grid-template-columns: 1fr; gap:14px}
+    @media (min-width:780px){ .kv{grid-template-columns: 200px 1fr} }
+    .avatar{
+      aspect-ratio:1/1; border-radius:16px; background:linear-gradient(135deg, rgba(124,197,255,.25), rgba(61,220,151,.18));
+      display:grid; place-items:center; font-size:40px; font-weight:700; color:rgba(255,255,255,.9)
+    }
+    .btns{display:flex; gap:8px; flex-wrap:wrap}
+    button, .btn{
+      appearance:none; border:none; background:var(--acc); color:white; padding:10px 14px; border-radius:12px; font-weight:600; cursor:pointer;
+      box-shadow:0 6px 16px rgba(47,125,209,.25)
+    }
+    .btn.outline{background:transparent; color:var(--acc); border:1px solid rgba(124,197,255,.45)}
+    button:focus{outline:none; box-shadow:var(--ring)}
+
+    .checklist{display:grid; gap:10px}
+    .check{display:flex; align-items:center; gap:10px; padding:10px; border-radius:12px; border:1px solid rgba(124,197,255,.12)}
+    .check input{width:18px; height:18px}
+
+    footer{margin:24px 0; color:var(--muted); font-size:12px; display:flex; justify-content:space-between; align-items:center}
+    .print-note{opacity:.8}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>彼女の求める人物像</h1>
+        <p class="sub">— 条件・価値観・コミュニケーションの好みを一枚に。</p>
+      </div>
+      <div class="btns">
+        <button onclick="window.print()" title="このページを印刷">印刷</button>
+        <a class="btn outline" href="#" onclick="history.back(); return false;">戻る</a>
+      </div>
+    </header>
+
+    <!-- ▼ 編集ポイント：写真があれば差し替え、初期情報を書き換えてください -->
+    <div class="panel kv">
+      <div class="avatar" aria-hidden="true">👩‍🦰</div>
+      <div>
+        <h2 style="margin:0 0 6px">プロフィール（任意）</h2>
+        <p class="muted" style="margin:0 0 10px">例：28歳 / 都内 / 企画職 / 休日はカフェと美術館</p>
+        <div class="chips">
+          <span class="chip">価値観：誠実さ</span>
+          <span class="chip">恋愛観：相互尊重</span>
+          <span class="chip">趣味：映画・旅行・料理</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:16px">
+      <section class="card">
+        <h2>必須条件（Must）</h2>
+        <p class="muted">絶対に外せない条件。曖昧さを避け、観察可能な行動で書くと◎</p>
+        <div class="list">
+          <div class="item"><span class="tag req">必須</span><div>約束と時間を守る／連絡が途切れない</div></div>
+          <div class="item"><span class="tag req">必須</span><div>パートナーを尊重する言動（否定でなく提案）</div></div>
+          <div class="item"><span class="tag req">必須</span><div>金銭・健康・仕事の基本的な自立</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>歓迎要素（Nice to have）</h2>
+        <p class="muted">あれば嬉しいけれど、なくてもOK</p>
+        <div class="list">
+          <div class="item"><span class="tag nice">歓迎</span><div>好奇心が強く学び続ける姿勢</div></div>
+          <div class="item"><span class="tag nice">歓迎</span><div>アクティブな趣味（山・海・旅）を一緒に楽しめる</div></div>
+          <div class="item"><span class="tag nice">歓迎</span><div>家族や友人を大切にしている</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>NG条件（Won't）</h2>
+        <p class="muted">この条件に当てはまる場合はミスマッチ</p>
+        <div class="list">
+          <div class="item"><span class="tag ng">NG</span><div>暴言・モラハラ的な言動</div></div>
+          <div class="item"><span class="tag ng">NG</span><div>過度な飲酒・ギャンブル依存</div></div>
+          <div class="item"><span class="tag ng">NG</span><div>相手の境界線（境界線＝連絡頻度・時間・価値観）を尊重できない</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>ライフスタイルの相性</h2>
+        <div class="row">
+          <div>
+            <div class="muted">平日</div>
+            <div class="chips">
+              <span class="chip">早寝早起き</span>
+              <span class="chip">外食より自炊</span>
+              <span class="chip">運動：週2回</span>
+            </div>
+          </div>
+          <div>
+            <div class="muted">休日</div>
+            <div class="chips">
+              <span class="chip">アート・映画</span>
+              <span class="chip">カフェ巡り</span>
+              <span class="chip">たまに小旅行</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>コミュニケーションの好み</h2>
+        <div class="list">
+          <div class="item"><span class="tag nice">頻度</span><div>平日は朝晩に短文、休日はゆったり通話</div></div>
+          <div class="item"><span class="tag nice">距離感</span><div>一人の時間も大切にしつつ、予定は共有</div></div>
+          <div class="item"><span class="tag nice">伝え方</span><div>依頼形・Iメッセージで率直に</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>愛情の伝わり方（ラブランゲージ）</h2>
+        <div class="chips">
+          <span class="chip">言葉</span>
+          <span class="chip">時間</span>
+          <span class="chip">スキンシップ</span>
+          <span class="chip">贈り物</span>
+          <span class="chip">手助け</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>将来像・価値観の一致</h2>
+        <div class="list">
+          <div class="item"><span class="tag nice">住まい</span><div>3年以内に○○エリアへ／二人暮らし</div></div>
+          <div class="item"><span class="tag nice">キャリア</span><div>相互応援・転勤の可能性の共有</div></div>
+          <div class="item"><span class="tag nice">家族観</span><div>結婚観や子ども観を初期段階で対話</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>初回デートの理想</h2>
+        <p class="muted">雰囲気・時間・予算など</p>
+        <div class="chips">
+          <span class="chip">日中～夕方</span>
+          <span class="chip">静かなカフェ→軽い散歩</span>
+          <span class="chip">予算：各自2,000〜3,000円</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>合致チェックリスト（面談用）</h2>
+        <div class="checklist">
+          <label class="check"><input type="checkbox" /> 価値観（誠実さ・尊重）について会話できた</label>
+          <label class="check"><input type="checkbox" /> 連絡頻度・休日の過ごし方が近い</label>
+          <label class="check"><input type="checkbox" /> NG条件に該当しない</label>
+          <label class="check"><input type="checkbox" /> 将来像に大きなズレがない</label>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="print-note">※このテンプレートは自由に編集・共有できます。</div>
+      <a class="muted" href="#top">▲トップへ戻る</a>
+    </footer>
+  </div>
+
+  <!-- ちょい便利：内容をJSONで保存/復元（ローカルのみ） -->
+  <script>
+    // シンプルな直書きテンプレ。必要に応じて拡張してください。
+    // 例：contentEditableを有効にして、保存/復元する
+    document.querySelectorAll('.card, .panel').forEach(el=>{
+      el.setAttribute('contenteditable','true');
+      el.addEventListener('focus', ()=> el.style.outline='2px solid rgba(124,197,255,.35)');
+      el.addEventListener('blur', ()=> el.style.outline='none');
+    });
+
+    const KEY = 'ideal-partner-jp-v1';
+    function save(){
+      const html = document.querySelector('.wrap').innerHTML;
+      localStorage.setItem(KEY, html);
+    }
+    function load(){
+      const html = localStorage.getItem(KEY);
+      if(html){ document.querySelector('.wrap').innerHTML = html; }
+    }
+    window.addEventListener('keydown', (e)=>{
+      if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='s'){
+        e.preventDefault(); save();
+        const b = document.createElement('div');
+        b.textContent='保存しました（ローカル）';
+        Object.assign(b.style,{position:'fixed',bottom:'16px',left:'50%',transform:'translateX(-50%)',background:'var(--panel)',border:'1px solid rgba(124,197,255,.35)',padding:'10px 14px',borderRadius:'10px',color:'var(--text)',zIndex:9999});
+        document.body.appendChild(b); setTimeout(()=>b.remove(),1500);
+      }
+    });
+    window.addEventListener('load', load);
+  </script>
+</body>
+</html>
